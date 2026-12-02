@@ -1,0 +1,21 @@
+# Segredos
+.env
+
+# Dados gerados (podem ter centenas de MB)
+data/*
+!data/.gitkeep
+
+# Dashboards pesados (> 100 MB não sobem pro GitHub; use Releases)
+*.pbix
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# SO / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

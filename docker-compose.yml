@@ -1,0 +1,18 @@
+# Sobe um PostgreSQL local já com a tabela order_fulfillment criada.
+#   docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    container_name: orders_postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-orders_db}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro   # executa os .sql na primeira inicialização
+
+volumes:
+  pgdata:
